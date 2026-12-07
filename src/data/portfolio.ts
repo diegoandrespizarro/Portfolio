@@ -127,8 +127,9 @@ export const PROJECTS: Project[] = [
     // TODO: precisar tu rol (¿todo el sistema? ¿backend? ¿integración de pagos?).
     role:
       "Desarrollo del sistema de venta para ambos canales y de la integración de pagos con Provincia NET.",
-    // TODO: completar el stack real (ej.: Next.js, Node.js, base de datos).
-    stack: ["Integración Provincia NET"],
+    // SITRAM (gestión interna): Python + FastAPI + SQLAlchemy + MySQL, frontend HTML/CSS/JS, Docker.
+    // Pasajes Web (venta online): PHP 8 sin framework, consume la API de SITRAM.
+    stack: ["Python", "FastAPI", "MySQL", "PHP", "JavaScript", "Docker", "Provincia NET"],
     image: "/projects/venta-pasajes.webp",
     imageAlt: "Captura del sistema de venta de pasajes",
   },
