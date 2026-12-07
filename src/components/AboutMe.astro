@@ -1,49 +1,64 @@
 ---
-const personalImageAlt = "Miguel Ángel";
+import { EDUCATION, PERSONAL, SKILLS } from "../data/portfolio"
 ---
 
-<article
-  class="flex flex-col items-center justify-center gap-8 text-gray-700 dark:text-gray-300 md:flex-row"
->
-  <div
-    class="[&>p]:mb-4 [&>p>strong]:text-yellow-500 dark:[&>p>strong]:text-yellow-100 [&>p>strong]:font-normal [&>p>strong]:font-mono text-pretty order-2 md:order-1"
-  >
+<article class="grid items-start gap-10 md:grid-cols-3">
+  <div class="space-y-4 leading-relaxed text-zinc-700 dark:text-zinc-300 md:col-span-2">
     <p>
-      Me llamo Diego Pizarro, tengo 38 años. Desde chico, me ha apasionado el mundo de la computación, lo
-      que me ha llevado a desarrollar una carrera en este campo.
-    </p>
-
-    <p>Algunos de mis proyectos:</p>
-    <p>
-      Sistemas de Gestión de Socios para Clubes: <strong
-        >He trabajado en el desarrollo y mantenimiento de sistemas que facilitan
-        la gestión de socios para diversas instituciones deportivas y sociales.</strong
-      >
-    </p>
-
-    <p>
-      Plataformas del Estado: <strong
-        >He contribuido a la creación y mejora de plataformas gubernamentales,
-        optimizando su funcionamiento y accesibilidad para los usuarios.</strong
-      >
+      Soy {PERSONAL.name}, {PERSONAL.role.toLowerCase()} de {PERSONAL.location}. Desde diciembre de 2019 trabajo
+      como desarrollador en la Municipalidad de Baradero, donde construyo y mantengo sistemas que usan tanto los
+      vecinos como el personal municipal. Desde 2022 también trabajo como freelance en Fiverr y con clientes directos.
     </p>
     <p>
-      Sistema de Envío de Facturas Digitales: <strong> Implementé un sistema automatizado con Python que optimiza el proceso de envío de facturas digitales, gestionando datos personalizados, adjuntos y mensajes automatizados, lo que mejora significativamente la eficiencia interna.</strong>
+      Antes de dedicarme al desarrollo trabajé 11 años en Toyota: empecé en control de calidad final y luego fui Team Leader
+      de producción, coordinando equipos y proyectos de mejora continua con Kaizen y Lean. De esa etapa me quedaron la
+      atención al detalle y la experiencia de trabajar en equipo con procesos claros.
     </p>
     <p>
-      Objetivo:
-        Mi objetivo es convertirme en un referente en el ámbito del desarrollo
-        de software, aportando mi experiencia y conocimientos para impulsar
-        innovaciones y mejoras en el sector.
+      Me formé como desarrollador Full Stack en Coderhouse y RollingCode School, y en testing QA manual, algo que
+      aplico para entregar sistemas probados y confiables.
     </p>
+    <!-- TODO: si querés, agregá una frase sobre qué tipo de empresa o proyecto buscás. -->
   </div>
 
-  <img
-    width="200"
-    height="200"
-    src="/FotoPerfil.jpeg"
-    alt={personalImageAlt}
-    class="order-1 object-cover w-64 h-full p-1 md:order-2 rotate-3 lg:p-2 lg:w-64 aspect-square rounded-2xl bg-black/20 dark:bg-yellow-500/5 ring-1 ring-black/70 dark:ring-white/20"
-    style="object-position: 50% 50%"
-  />
+  <div>
+    <img
+      src={PERSONAL.photo}
+      alt={`Foto de ${PERSONAL.name}`}
+      width="256"
+      height="256"
+      loading="lazy"
+      decoding="async"
+      class="mx-auto aspect-square w-48 rotate-2 rounded-2xl object-cover p-1 ring-1 ring-zinc-300 dark:ring-zinc-700 md:w-full"
+    />
+  </div>
 </article>
+
+<div class="mt-10">
+  <h3 class="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-900 dark:text-zinc-100">
+    Tecnologías y herramientas
+  </h3>
+  <ul class="flex flex-wrap gap-2">
+    {
+      SKILLS.map((skill) => (
+        <li class="rounded-full bg-zinc-200/70 px-3 py-1 text-sm text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200">
+          {skill}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<div class="mt-8">
+  <h3 class="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-900 dark:text-zinc-100">Formación</h3>
+  <ul class="space-y-2 text-zinc-700 dark:text-zinc-300">
+    {
+      EDUCATION.map(({ title, place, date }) => (
+        <li>
+          <span class="font-medium text-zinc-900 dark:text-zinc-100">{title}</span>
+          <span class="text-zinc-500 dark:text-zinc-400"> — {place} · {date}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>

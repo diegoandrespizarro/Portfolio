@@ -1,38 +1,61 @@
+---
+import Button from "./Button.astro"
+import Icon from "./Icon.astro"
+import { PERSONAL } from "../data/portfolio"
+import { publicFileExists } from "../lib/publicFile"
 
+const hasCv = publicFileExists(PERSONAL.cv)
 ---
 
-import Badge from './Badge.astro'
-import SocialPill from './SocialPill.astro'
-import MailIcon from './icons/Mail.astro'
-import LinkedInIcon from './icons/LinkedIn.astro'
----
+<div class="max-w-2xl">
+  <div class="mb-6 flex flex-wrap items-center gap-4">
+    <img
+      src={PERSONAL.photo}
+      alt={`Foto de ${PERSONAL.name}`}
+      width="72"
+      height="72"
+      class="size-[72px] rounded-full object-cover shadow-md ring-2 ring-white dark:ring-zinc-800"
+    />
+    <span
+      class="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+    >
+      <span class="relative flex size-2">
+        <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:hidden"></span>
+        <span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span>
+      </span>
+      Disponible para trabajo remoto
+    </span>
+  </div>
 
-<div class="max-w-xl">
-    <div class="flex gap-4 mb-4">
-        <img class="rounded-full shadow-lg size-16" src="https://media.licdn.com/dms/image/D4D03AQEkTIho74d7xQ/profile-displayphoto-shrink_200_200/0/1704640667803?e=2147483647&v=beta&t=42V7ninIGQV24YMwuyqorrD2NPR-VrIkOVqx38q3uSM" alt="">
-        <a
-                href="https://www.linkedin.com/in/diegoandrespizarro/"
-                target="_blank"
-                rel="noopener"
-                class="flex justify-center items-center"
-                ><Badge>Disponible para trabajar</Badge>
-            </a>
-    </div>
-        <h1 class="text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white">
-            Hola, Soy Diego 
-        </h1>
-        <p class="mt-6 text-xl text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-yellow-500 [&>strong]:font-semibold dark:text-gray-300">
-            +3 años de experiencia.<strong>Desarrollador web</strong>.De Buenos Aires,
-            Argentina</span>
-            </p>
-        <nav class="flex flex-wrap gap-4 mt-8">
-                <SocialPill href="https://www.linkedin.com/in/diegoandrespizarro/">
-                    <LinkedInIcon class="size-4"/>
-                    LinkedIn
-                </SocialPill>
-                <SocialPill href="mailto:diego.pizarro1986@gmail.com">
-                    <MailIcon class="size-4"/>
-                    diego.pizarro1986@gmail.com
-                </SocialPill>
-        </nav>
-    </div>
+  <h1 class="text-4xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-5xl">
+    Hola, soy {PERSONAL.name}
+  </h1>
+  <p class="mt-3 text-xl font-semibold text-amber-600 dark:text-amber-300 sm:text-2xl">
+    {PERSONAL.role}
+  </p>
+  <p class="mt-5 text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
+    <strong class="font-semibold text-zinc-900 dark:text-white">7 años</strong> desarrollando sistemas
+    web para el sector público y clientes privados, con <strong class="font-semibold text-zinc-900 dark:text-white"
+      >{PERSONAL.stack}</strong
+    >.
+  </p>
+  <p class="mt-3 flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400">
+    <Icon name="pin" class="size-4" />
+    {PERSONAL.location}
+  </p>
+
+  <div class="mt-8 flex flex-wrap gap-3">
+    {
+      hasCv && (
+        <Button href={encodeURI(PERSONAL.cv)} icon="download" variant="primary" download="CV-Diego-Pizarro-Full-Stack-Developer.pdf">
+          Descargar CV
+        </Button>
+      )
+    }
+    <Button href={`mailto:${PERSONAL.email}`} icon="mail" variant={hasCv ? "secondary" : "primary"}>
+      Contactame
+    </Button>
+    <Button href={PERSONAL.linkedin} icon="linkedin" external>LinkedIn</Button>
+    <Button href={PERSONAL.github} icon="github" external>GitHub</Button>
+  </div>
+</div>

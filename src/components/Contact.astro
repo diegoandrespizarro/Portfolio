@@ -1,0 +1,35 @@
+---
+import Button from "./Button.astro"
+import { PERSONAL } from "../data/portfolio"
+import { publicFileExists } from "../lib/publicFile"
+
+const hasCv = publicFileExists(PERSONAL.cv)
+---
+
+<div class="rounded-2xl border border-zinc-200 bg-white/70 p-8 text-center dark:border-zinc-800 dark:bg-zinc-900/50 sm:p-12">
+  <h2 class="text-2xl font-semibold text-zinc-900 dark:text-white sm:text-3xl">¿Trabajamos juntos?</h2>
+  <p class="mx-auto mt-3 max-w-xl text-zinc-700 dark:text-zinc-300">
+    Estoy disponible para posiciones remotas como desarrollador Full Stack o Frontend. Escribime y te respondo a la
+    brevedad.
+  </p>
+  <a
+    href={`mailto:${PERSONAL.email}`}
+    class="mt-6 inline-block break-all text-lg font-semibold text-amber-700 hover:underline dark:text-amber-300"
+  >
+    {PERSONAL.email}
+  </a>
+  <div class="mt-6 flex flex-wrap justify-center gap-3">
+    {
+      hasCv && (
+        <Button href={encodeURI(PERSONAL.cv)} icon="download" variant="primary" download="CV-Diego-Pizarro-Full-Stack-Developer.pdf">
+          Descargar CV
+        </Button>
+      )
+    }
+    <Button href={PERSONAL.linkedin} icon="linkedin" external>LinkedIn</Button>
+    <Button href={PERSONAL.github} icon="github" external>GitHub</Button>
+    <Button href={PERSONAL.whatsapp} icon="whatsapp" external label={`WhatsApp ${PERSONAL.whatsappLabel}`}>
+      WhatsApp
+    </Button>
+  </div>
+</div>

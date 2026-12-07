@@ -1,110 +1,111 @@
 ---
-import "@fontsource-variable/onest";
-import Header from "../components/Header.astro";
+import "@fontsource-variable/onest"
+import Header from "../components/Header.astro"
+import Footer from "../components/Footer.astro"
+import { PERSONAL, SEO } from "../data/portfolio"
+import { publicFileExists } from "../lib/publicFile"
 
-import { ViewTransitions } from "astro:transitions";
-import Footer from "../components/Footer.astro";
 interface Props {
-  title: string;
-  description: string;
+  title?: string
+  description?: string
 }
 
-const { description, title } = Astro.props;
+const { title = SEO.title, description = SEO.description } = Astro.props
+
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const hasOgImage = publicFileExists(SEO.ogImage)
+const ogImage = new URL(hasOgImage ? SEO.ogImage : PERSONAL.photo, Astro.site)
+
+// Datos estructurados (ayudan a Google a entender quién sos).
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: PERSONAL.name,
+  jobTitle: PERSONAL.role,
+  url: Astro.site?.toString(),
+  image: new URL(PERSONAL.photo, Astro.site).toString(),
+  email: `mailto:${PERSONAL.email}`,
+  address: { "@type": "PostalAddress", addressRegion: "Buenos Aires", addressCountry: "AR" },
+  sameAs: [PERSONAL.github, PERSONAL.linkedin],
+  knowsAbout: ["React", "Next.js", "Node.js", "Laravel", "Python"],
+}
 ---
 
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="es">
+  <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <ViewTransitions />
-</head>
-<body class="relative text-white dark:text-white">
-  <div
-  class="absolute top-0 bottom-0 z-[-2] min-h-screen w-full bg-gray-50 dark:bg-gray-950
-  bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(217,216,255,0.5),rgba(255,255,255,0.9))]
-  dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"
->
-</div>
+    <meta name="description" content={description} />
+    <meta name="author" content={PERSONAL.name} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta name="theme-color" content="#0b0b12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+
+    <!-- Open Graph (LinkedIn, WhatsApp, Facebook) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={PERSONAL.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={`${PERSONAL.name}, ${PERSONAL.role}`} />
+    {hasOgImage && <meta property="og:image:width" content="1200" />}
+    {hasOgImage && <meta property="og:image:height" content="630" />}
+    <meta property="profile:first_name" content="Diego Andrés" />
+    <meta property="profile:last_name" content="Pizarro" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content={hasOgImage ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Aplica el tema antes de pintar la página, para evitar el parpadeo. -->
+    <script is:inline>
+      const pref = localStorage.getItem("theme") ?? "system"
+      const dark = pref === "dark" || (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
+      document.documentElement.classList.toggle("dark", dark)
+    </script>
+  </head>
+  <body class="relative flex min-h-screen flex-col bg-zinc-50 text-zinc-800 antialiased dark:bg-[#0b0b12] dark:text-zinc-200">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[600px] bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(250,204,21,0.18),transparent)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(120,119,198,0.28),transparent)]"
+    >
+    </div>
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-zinc-900 focus:px-4 focus:py-2 focus:text-white"
+    >
+      Saltar al contenido
+    </a>
     <Header />
     <slot />
-	<Footer/>
-	
+    <Footer />
+
     <style is:global>
-        :root {
-            color-scheme: light dark;
-        }
-        html {
-            font-family: "Onest Variable", system-ui, sans-serif;
-            scroll-behavior: smooth;
-        }
-        body {
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            overscroll-behavior: none;
-        }
-		@media (prefers-reduced-motion: reduce) {
+      :root {
+        color-scheme: light;
+      }
+      :root.dark {
+        color-scheme: dark;
+      }
+      html {
+        font-family: "Onest Variable", system-ui, sans-serif;
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
         }
       }
-
-      @media (prefers-color-scheme: dark) {
-        body {
-          color: rgba(255, 255, 255, 0.9);
-        }
-      }
-
-      #header-nav {
-        animation: blur linear both 0.5s;
-        animation-timeline: scroll();
-        animation-range: 0 500px;
-      }
-
-      @keyframes blur {
-        to {
-          backdrop-filter: blur(20px);
-          border-width: 1px;
-          border-color: rgba(0, 0, 0);
-          padding: 0.25rem 0.75rem;
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          background-color: rgb(229, 229, 229);
-          border-radius: 9999px;
-        }
-      }
-
-      @media (prefers-color-scheme: dark) {
-        @keyframes blur {
-          from {
-            border: 0px;
-          }
-          to {
-            box-shadow:
-              0px 5px 50px -5px rgba(0, 0, 0, 0.1),
-              0px 0px 0 1px rgba(0, 0, 0, 0.3);
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(20px);
-            border-width: 1px;
-            border-color: rgba(0, 0, 0);
-            padding-left: 0.75rem;
-            padding-right: 0.75rem;
-            padding-top: 0.25rem;
-            padding-bottom: 0.25rem;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            background-color: rgba(0, 0, 0, 0.3);
-            border-radius: 9999px;
-          }
-        }
-      }
     </style>
-</body>
+  </body>
 </html>

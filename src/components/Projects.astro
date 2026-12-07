@@ -1,124 +1,89 @@
 ---
-import GitHub from "./icons/GitHub.astro";
-import NextJS from "./icons/NextJS.astro";
-import Tailwind from "./icons/Tailwind.astro";
-import Link from "./icons/Link.astro";
-import LinkButton from "./LinkButton.astro";
-import Js from "./icons/Js.astro";
-import Css from "./icons/Css.astro";
-import Node from "./icons/Node.astro";
-const TAGS = {
-    NEXT: {
-        name: "Next.js",
-        class: "bg-black text-white",
-        icon: NextJS,
-    },
-    TAILWIND: {
-        name: "Tailwind CSS",
-        class: "bg-[#003159] text-white",
-        icon: Tailwind,
-    },
-    Js: {
-        name: "JavaScript",
-        class: "bg-[#003159] text-white",
-        icon: Js,
-    },
-    Css: {
-        name: "Css",
-        class: "bg-[#003159] text-white",
-        icon: Css,
-    },
-    Node: {
-        name: "Node.js",
-        class: "bg-[#003159] text-white",
-        icon: Node,
-    },
-};
-const PROJECTS = [
-    {
-        title: "Gobierno abierto",
-        description:
-            "Plataforma de gobierno abierto. Creada desde cero con next.js, tailwind css.",
-        link: "https://gobiernoabierto.baradero.gov.ar/",
-        image: "/projects/GobiernoAbierto.webp",
-        tags: [TAGS.NEXT, TAGS.TAILWIND, TAGS.Node],
-    },
-    {
-        title: "The Music House",
-        description:
-            "Esta aplicación de ecommerce está diseñada para la venta de productos relacionados con la música.Tecnoligias usadas: Html, Css, Js, Bootstrap, APIs.",
-        link: "https://themusichouse-95i.netlify.app",
-        github: "https://github.com/diegoandrespizarro/ecommerce_Music.git",
-        image: "/projects/Music.webp",
-        tags: [TAGS.Css, TAGS.Js],
-    },
-    {
-        title: "Enerviento",
-        description:
-            "La página institucional de Enerviento está dedicada a la promoción y venta de tecnología aplicada a la energía.Tecnologias usadas: Html, Css, Js, Bootstrap.",
-        link: "https://enerviento.netlify.app",
-        github: "https://github.com/diegoandrespizarro/Team-Technology",
-        image: "/projects/Enerviento.webp",
-        tags: [TAGS.Css, TAGS.Js],
-    },
-    
-    
-];
+import Button from "./Button.astro"
+import Icon from "./Icon.astro"
+import { PROJECTS } from "../data/portfolio"
+import { publicFileExists } from "../lib/publicFile"
 ---
 
-<div class="flex flex-col gap-y-16">
-    {
-        PROJECTS.map(({ image, title, description, tags, link, github }) => (
-            <article class="flex flex-col space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
-                <div class="w-full md:w-1/2">
-                    <div class="relative flex flex-col items-center col-span-6 row-span-5 gap-8 transition duration-500 ease-in-out transform shadow-xl overflow-clip rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-2xl lg:border lg:border-gray-800 lg:hover:border-gray-700 lg:hover:bg-gray-800/50">
-                        <img
-                            alt="Recién llegado vs 5 años en Nueva Zelanda"
-                            class="object-cover object-top w-full h-56 transition duration-500 sm:h-full md:scale-110 md:group-hover:scale-105"
-                            loading="lazy"
-                            src={image}
-                        />
-                    </div>
-                </div>
+<div class="flex flex-col gap-16">
+  {
+    PROJECTS.map((project, index) => {
+      const hasImage = publicFileExists(project.image)
+      return (
+        <article class="grid items-center gap-6 md:grid-cols-2 md:gap-10">
+          <div class={index % 2 === 1 ? "md:order-2" : ""}>
+            {hasImage ? (
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                width={project.imageWidth}
+                height={project.imageHeight}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
+                class="h-auto w-full rounded-xl border border-zinc-200 shadow-lg dark:border-zinc-800"
+              />
+            ) : (
+              <div
+                role="img"
+                aria-label={`${project.title} (captura no disponible)`}
+                class="flex aspect-[16/10] w-full flex-col items-center justify-center gap-3 rounded-xl border border-zinc-200 bg-gradient-to-br from-zinc-100 to-amber-50 p-6 text-center shadow-lg dark:border-zinc-800 dark:from-zinc-900 dark:to-indigo-950/60"
+              >
+                <Icon name={project.link ? "code" : "lock"} class="size-9 text-amber-600 dark:text-amber-300" />
+                <span class="text-lg font-semibold text-zinc-800 dark:text-zinc-100">{project.title}</span>
+                <span class="text-sm text-zinc-500 dark:text-zinc-400">
+                  {project.link ? "Vista previa próximamente" : "Sistema interno"}
+                </span>
+              </div>
+            )}
+          </div>
 
-                <div class="w-full md:w-1/2 md:max-w-lg">
-                    <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100">
-                        {title}
-                    </h3>
-                    <div class="flex flex-wrap mt-2">
-                        <ul class="flex flex-row mb-2 gap-x-2">
-                            {tags.map((tag) => (
-                                <li>
-                                    <span
-                                        class={`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2 `}
-                                    >
-                                        <tag.icon class="size-4" />
-                                        {tag.name}
-                                    </span>
-                                </li>
-                            ))}
-                        </ul>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-2xl font-bold text-zinc-900 dark:text-white">{project.title}</h3>
+              {project.status && (
+                <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-400/15 dark:text-amber-300">
+                  {project.status}
+                </span>
+              )}
+            </div>
+            <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{project.context}</p>
 
-                        <div class="mt-2 text-gray-700 dark:text-gray-400">
-                            {description}
-                        </div>
-                        <footer class="flex items-end justify-start mt-4 gap-x-4">
-                            {github && (
-                                <LinkButton href={github} target="_blank">
-                                    <GitHub class="size-6" />
-                                    Code
-                                </LinkButton>
-                            )}
-                            {link && (
-                                <LinkButton href={link} target="_blank">
-                                    <Link class="size-4" />
-                                    Preview
-                                </LinkButton>
-                            )}
-                        </footer>
-                    </div>
-                </div>
-            </article>
-        ))
-    }
+            <dl class="mt-4 space-y-3 text-zinc-700 dark:text-zinc-300">
+              <div>
+                <dt class="text-sm font-semibold uppercase tracking-wide text-zinc-900 dark:text-zinc-100">Problema</dt>
+                <dd class="mt-0.5">{project.problem}</dd>
+              </div>
+              <div>
+                <dt class="text-sm font-semibold uppercase tracking-wide text-zinc-900 dark:text-zinc-100">Qué hice</dt>
+                <dd class="mt-0.5">{project.role}</dd>
+              </div>
+            </dl>
+
+            <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tecnologías">
+              {project.stack.map((tech) => (
+                <li class="rounded-full border border-zinc-300 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:text-zinc-300">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+
+            {(project.link || project.github) && (
+              <div class="mt-5 flex flex-wrap gap-3">
+                {project.link && (
+                  <Button href={project.link} icon="external" variant="primary" external label={`Ver sitio de ${project.title}`}>
+                    Ver sitio
+                  </Button>
+                )}
+                {project.github && (
+                  <Button href={project.github} icon="github" external label={`Código de ${project.title}`}>
+                    Código
+                  </Button>
+                )}
+              </div>
+            )}
+          </div>
+        </article>
+      )
+    })
+  }
 </div>

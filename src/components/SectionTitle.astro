@@ -1,0 +1,13 @@
+---
+import Icon, { type IconName } from "./Icon.astro"
+
+interface Props {
+  icon: IconName
+}
+const { icon } = Astro.props
+---
+
+<h2 class="mb-10 flex items-center gap-3 text-2xl font-semibold text-zinc-900 dark:text-white sm:text-3xl">
+  <Icon name={icon} class="size-7 text-amber-600 dark:text-amber-300" />
+  <slot />
+</h2>

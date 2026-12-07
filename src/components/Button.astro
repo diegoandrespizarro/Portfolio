@@ -1,0 +1,33 @@
+---
+import Icon, { type IconName } from "./Icon.astro"
+
+interface Props {
+  href: string
+  icon?: IconName
+  variant?: "primary" | "secondary"
+  external?: boolean
+  download?: string | boolean
+  label?: string
+}
+
+const { href, icon, variant = "secondary", external = false, download, label } = Astro.props
+
+const styles = {
+  primary:
+    "bg-zinc-900 text-white hover:bg-zinc-700 dark:bg-amber-300 dark:text-zinc-900 dark:hover:bg-amber-200 border-transparent",
+  secondary:
+    "border-zinc-300 bg-white text-zinc-800 hover:border-zinc-400 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-500 dark:hover:bg-zinc-800",
+}
+---
+
+<a
+  href={href}
+  aria-label={label}
+  download={download}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+  class={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950 ${styles[variant]}`}
+>
+  {icon && <Icon name={icon} class="size-4" />}
+  <slot />
+</a>

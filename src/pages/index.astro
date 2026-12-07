@@ -1,57 +1,46 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Badge from "../components/Badge.astro";
-// Update the import statement to point to the correct file path
-import SectionContainer from "../components/SectionContainer.astro";
-import Experience from "../components/Experience.astro";
-import Briefcase from "../components/icons/Briefcase.astro";
-import CodeIcon from "../components/icons/Code.astro";
-import Projects from "../components/Projects.astro";
-import AboutMe from "../components/AboutMe.astro";
-import ProfileCheck from "../components/icons/ProfileCheck.astro";
-import Hero from "../components/Hero.astro";
+import Layout from "../layouts/Layout.astro"
+import SectionContainer from "../components/SectionContainer.astro"
+import SectionTitle from "../components/SectionTitle.astro"
+import Hero from "../components/Hero.astro"
+import Experience from "../components/Experience.astro"
+import Projects from "../components/Projects.astro"
+import AboutMe from "../components/AboutMe.astro"
+import TrainingProjects from "../components/TrainingProjects.astro"
+import Contact from "../components/Contact.astro"
 ---
 
-<Layout
-	title="Porfolio de Diego Pizarro - Desarrollador y Programador Web con 3 años de experiencia"
-	description="Contrata a Diego Pizarro para crear tu aplicación web o móvil. Desarrollador Web."
->
-<main class="px-4">
-    <SectionContainer class="py-16 md:py-36">
-      <Hero>
-      </slot>
-    </Hero>
-    </SectionContainer>
-    <div class="space-y-24">
-    <SectionContainer id="experiencia">
-      <h2
-        class="flex items-center mb-6 text-3xl font-semibold gap-x-3 text-black/80 dark:text-white"
-      >
-        <Briefcase class="size-8" />
-        Experiencia laboral
-      </h2>
-      <Experience />
+<Layout>
+  <main id="contenido" class="px-4">
+    <SectionContainer class="pb-16 pt-32 md:pb-24 md:pt-44">
+      <Hero />
     </SectionContainer>
 
-    <SectionContainer id="proyectos">
-      <h2
-        class="flex items-center mb-6 text-3xl font-semibold gap-x-3 text-black/80 dark:text-white"
-      >
-        <CodeIcon class="size-7" />
-        Proyectos
-      </h2>
-      <Projects />
-    </SectionContainer>
+    <div class="space-y-24 md:space-y-32">
+      <SectionContainer id="experiencia">
+        <SectionTitle icon="briefcase">Experiencia</SectionTitle>
+        <Experience />
+      </SectionContainer>
 
-    <SectionContainer id="sobre-mi">
-      <h2
-        class="flex items-center mb-6 text-3xl font-semibold gap-x-8 text-black/80 dark:text-white"
-      >
-        <ProfileCheck class="size-8" />
-        Sobre mí
-      </h2>
-      <AboutMe />
-    </SectionContainer>
-  </div>
+      <SectionContainer id="proyectos">
+        <SectionTitle icon="code">Proyectos</SectionTitle>
+        <Projects />
+      </SectionContainer>
+
+      <SectionContainer id="sobre-mi">
+        <SectionTitle icon="user">Sobre mí</SectionTitle>
+        <AboutMe />
+      </SectionContainer>
+
+      <SectionContainer id="formacion">
+        <SectionTitle icon="school">Proyectos de formación</SectionTitle>
+        <p class="-mt-6 mb-6 text-zinc-600 dark:text-zinc-400">Trabajos realizados durante mis cursos de desarrollo web.</p>
+        <TrainingProjects />
+      </SectionContainer>
+
+      <SectionContainer id="contacto">
+        <Contact />
+      </SectionContainer>
+    </div>
   </main>
 </Layout>

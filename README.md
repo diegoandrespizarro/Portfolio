@@ -1,54 +1,37 @@
-# Astro Starter Kit: Basics
+# Portfolio — Diego Andrés Pizarro
 
-```sh
-npm create astro@latest -- --template basics
-```
+Sitio personal hecho con [Astro](https://astro.build) y Tailwind CSS. Se publica en Netlify.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+## Editar el contenido
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Todos los textos (experiencia, proyectos, contacto, SEO) están en **`src/data/portfolio.ts`**.
+Buscá `TODO` en el proyecto para ver los datos que faltan completar.
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+## Archivos que tenés que agregar en `public/`
 
-## 🚀 Project Structure
+| Archivo | Para qué | Tamaño recomendado |
+| --- | --- | --- |
+| `public/cv/CV Diego Pizarro - Full Stack Developer.pdf` | Botón "Descargar CV" (ya está; para actualizarlo, reemplazalo con el mismo nombre) | — |
+| `public/og-image.png` | Imagen al compartir el link en LinkedIn/WhatsApp | 1200 × 630 px |
+| `public/projects/venta-pasajes.webp` | Captura del sistema de pasajes | ~1600 px de ancho, cualquier proporción |
+| `public/projects/facturas-electronicas.webp` | Captura del envío de facturas | ~1600 px de ancho, cualquier proporción |
+| `public/projects/club-socios.webp` | Captura del sistema del club | ~1600 px de ancho, cualquier proporción |
 
-Inside of your Astro project, you'll see the following folders and files:
+Pueden ser .webp, .png o .jpg (cambiá la extensión en `src/data/portfolio.ts`). Mientras una captura no exista, se muestra un placeholder. Se detectan solas al compilar:
+no hace falta tocar código. Para sistemas internos, usá datos de prueba o difuminá datos personales.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Comandos
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+| Comando | Qué hace |
+| --- | --- |
+| `npm install` | Instala las dependencias (solo la primera vez) |
+| `npm run dev` | Servidor de desarrollo en `http://localhost:4321` (se actualiza al guardar) |
+| `npm run build` | Verifica errores y genera el sitio final en `dist/` |
+| `npm run preview` | Sirve la carpeta `dist/` para revisarla antes de publicar |
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Deploy
 
-Any static assets, like images, can be placed in the `public/` directory.
+Netlify usa la configuración de `netlify.toml`: ejecuta `npm run build` y publica `dist/`.
+Si el sitio de Netlify está conectado al repositorio de GitHub, cada push a `master` publica una nueva versión.
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+La URL del sitio está en `astro.config.mjs` (`site`). Si cambiás de dominio, actualizala ahí.

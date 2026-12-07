@@ -2,43 +2,26 @@
 import ThemeToggle from "./ThemeToggle.astro"
 
 const navItems = [
-  {
-    title: "Experiencia",
-    label: "experiencia",
-    url: "/#experiencia",
-  },
-  {
-    title: "Proyectos",
-    label: "proyectos",
-    url: "/#proyectos",
-  },
-  {
-    title: "Sobre mí",
-    label: "sobre-mi",
-    url: "/#sobre-mi",
-  },
-  {
-    title: "Contacto",
-    label: "contacto",
-    url: "mailto:diego.pizarro1986@gmail.com",
-  },
+  { title: "Experiencia", section: "experiencia" },
+  { title: "Proyectos", section: "proyectos" },
+  { title: "Sobre mí", section: "sobre-mi" },
+  { title: "Contacto", section: "contacto" },
 ]
 ---
 
-<header
-  class="fixed top-0 z-10 flex items-center justify-center w-full mx-auto mt-2"
->
+<header class="fixed inset-x-0 top-0 z-20 mt-3 flex justify-center px-3">
   <nav
-    class="flex px-3 text-sm font-medium rounded-full text-gray-600 dark:text-gray-200 justify-center items-center"
+    aria-label="Navegación principal"
+    class="flex items-center rounded-full px-2 text-sm font-medium text-zinc-600 dark:text-zinc-300 sm:px-3"
   >
     {
-      navItems.map((link) => (
+      navItems.map((item) => (
         <a
-          class="relative block px-2 py-2 transition hover:text-yellow-500 dark:hover:text-yellow-400"
-          aria-label={link.label}
-          href={link.url}
+          class="nav-link px-2 py-2 transition hover:text-amber-600 dark:hover:text-amber-300 sm:px-3"
+          data-section={item.section}
+          href={`#${item.section}`}
         >
-          {link.title}
+          {item.title}
         </a>
       ))
     }
@@ -47,57 +30,47 @@ const navItems = [
 </header>
 
 <script>
-  document.addEventListener("astro:page-load", () => {
-    const sections = document.querySelectorAll("section")
-    const navItems = document.querySelectorAll("header nav a")
-
-    const callback = (entries: any[]) => {
+  // Resalta en el menú la sección que se está viendo.
+  const links = document.querySelectorAll<HTMLAnchorElement>(".nav-link")
+  const observer = new IntersectionObserver(
+    (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navItems.forEach((item) => {
-            if (item.getAttribute("aria-label") == entry.target.id) {
-              item.classList.add("text-yellow-500")
-            } else {
-              item.classList.remove("text-yellow-500")
-            }
-          })
-        }
-      })
-    }
-
-    const observer = new IntersectionObserver(callback, {
-      root: null,
-      rootMargin: "0px",
-      threshold: 0.3,
-    })
-
-    sections.forEach((section) => {
-      observer.observe(section)
-    })
-
-    // Cleanup function
-    document.onvisibilitychange = () => {
-      if (document.visibilityState === "hidden") {
-        observer.disconnect()
-      } else {
-        sections.forEach((section) => {
-          observer.observe(section)
+        if (!entry.isIntersecting) return
+        links.forEach((link) => {
+          const active = link.dataset.section === entry.target.id
+          link.classList.toggle("text-amber-600", active)
+          link.classList.toggle("dark:text-amber-300", active)
+          if (active) link.setAttribute("aria-current", "true")
+          else link.removeAttribute("aria-current")
         })
-      }
-    }
-  })
+      })
+    },
+    { rootMargin: "-40% 0px -55% 0px" }
+  )
+  document.querySelectorAll("section[id]").forEach((section) => observer.observe(section))
 </script>
 
 <style>
   nav {
-    animation: nav-shadown 1s linear both;
+    --nav-bg: rgb(255 255 255 / 0.8);
+    --nav-ring: rgb(0 0 0 / 0.06);
+    animation: nav-shadow linear both;
     animation-timeline: scroll();
-    animation-range: 0 100px;
+    animation-range: 0 120px;
   }
 
-  @keyframes nav-shadown {
+  :global(.dark) nav {
+    --nav-bg: rgb(24 24 27 / 0.8);
+    --nav-ring: rgb(255 255 255 / 0.1);
+  }
+
+  @keyframes nav-shadow {
     to {
-      @apply shadow-lg ring-1 backdrop-blur dark:bg-gray-800/90 bg-white/50 ring-white/10;
+      background-color: var(--nav-bg);
+      box-shadow:
+        0 10px 15px -3px rgb(0 0 0 / 0.1),
+        0 0 0 1px var(--nav-ring);
+      backdrop-filter: blur(8px);
     }
   }
 </style>

@@ -1,115 +1,80 @@
 ---
-import SunIcon from "./icons/Sun.astro"
-import MoonIcon from "./icons/Moon.astro"
-import SystemIcon from "./icons/System.astro"
+import Icon from "./Icon.astro"
 
-const THEMES = ["Light", "Dark", "System"]
+const THEMES = [
+  { value: "light", label: "Claro" },
+  { value: "dark", label: "Oscuro" },
+  { value: "system", label: "Sistema" },
+] as const
 ---
 
-<div class="relative ml-1 mr-1">
+<div class="relative ml-1">
   <button
     id="theme-toggle-btn"
-    class="appearance-none border-none flex hover:scale-125 transition"
+    type="button"
+    aria-label="Cambiar tema"
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls="themes-menu"
+    class="relative flex size-9 items-center justify-center rounded-full transition hover:text-amber-600 dark:hover:text-amber-300"
   >
-    <span class="sr-only">Elige el tema</span>
-    <SunIcon id="light" class="theme-toggle-icon size-5 transition-all" />
-    <MoonIcon
-      id="dark"
-      class="theme-toggle-icon absolute size-5 transition-all"
-    />
-    <SystemIcon
-      id="system"
-      class="theme-toggle-icon absolute size-5 transition-all"
-    />
+    {THEMES.map(({ value }) => <Icon name={value === "light" ? "sun" : value === "dark" ? "moon" : "system"} id={`icon-${value}`} class="theme-icon absolute size-5 scale-0 transition-transform" />)}
   </button>
-  <div
+  <ul
     id="themes-menu"
-    class="absolute hidden scale-80 top-8 right-0 text-sm p-1 min-w-[8rem] rounded-md border border-gray-100 bg-white/90 dark:bg-gray-900/90 dark:border-gray-500/20 shadow-[0_3px_10px_rgb(0,0,0,0.2)] backdrop-blur-md"
+    class="absolute right-0 top-11 hidden min-w-[8rem] rounded-lg border border-zinc-200 bg-white/95 p-1 text-sm shadow-lg backdrop-blur dark:border-zinc-700 dark:bg-zinc-900/95"
   >
-    <ul>
-      {
-        THEMES.map((theme) => (
-          <li class="themes-menu-option px-2 py-1.5 cursor-default hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm">
-            {theme}
-          </li>
-        ))
-      }
-    </ul>
-  </div>
+    {
+      THEMES.map(({ value, label }) => (
+        <li>
+          <button
+            type="button"
+            data-theme={value}
+            class="w-full rounded-md px-3 py-1.5 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800"
+          >
+            {label}
+          </button>
+        </li>
+      ))
+    }
+  </ul>
 </div>
 
-<style>
-  #themes-menu.open {
-    display: inline;
-    animation: scale-up-center 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-  }
+<script>
+  const btn = document.getElementById("theme-toggle-btn")!
+  const menu = document.getElementById("themes-menu")!
+  const media = window.matchMedia("(prefers-color-scheme: dark)")
 
-  @keyframes scale-up-center {
-    from {
-      transform: scale(0.8);
-      opacity: 0;
-    }
+  const getPreference = () => localStorage.getItem("theme") ?? "system"
 
-    to {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
-</style>
-
-<script is:inline>
-  let remove = null
-  const matchMedia = window.matchMedia("(prefers-color-scheme: dark)")
-  const themesMenu = document.getElementById("themes-menu")
-
-  const getThemePreference = () => {
-    if (typeof localStorage !== "undefined") {
-      return localStorage.getItem("theme") ?? "system"
-    }
-
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light"
-  }
-
-  const updateIcon = (themePreference) => {
-    document.querySelectorAll(".theme-toggle-icon").forEach((element) => {
-      element.style.scale = element.id === themePreference ? "1" : "0"
+  const apply = () => {
+    const pref = getPreference()
+    const dark = pref === "dark" || (pref === "system" && media.matches)
+    document.documentElement.classList.toggle("dark", dark)
+    document.querySelectorAll<SVGElement>(".theme-icon").forEach((icon) => {
+      icon.classList.toggle("scale-0", icon.id !== `icon-${pref}`)
     })
   }
 
-  const updateTheme = () => {
-    if (remove != null) {
-      remove()
-    }
-    matchMedia.addEventListener("change", updateTheme)
-    remove = () => {
-      matchMedia.removeEventListener("change", updateTheme)
-    }
-
-    const themePreference = getThemePreference()
-    const isDark =
-      themePreference === "dark" ||
-      (themePreference === "system" && matchMedia.matches)
-
-    updateIcon(themePreference)
-    document.documentElement.classList[isDark ? "add" : "remove"]("dark")
+  const setOpen = (open: boolean) => {
+    menu.classList.toggle("hidden", !open)
+    btn.setAttribute("aria-expanded", String(open))
   }
 
-  updateTheme()
+  apply()
+  media.addEventListener("change", apply)
 
-  document.addEventListener("click", () => themesMenu.classList.remove("open"))
-
-  document.getElementById("theme-toggle-btn").addEventListener("click", (e) => {
+  btn.addEventListener("click", (e) => {
     e.stopPropagation()
-    const isClosed = !themesMenu.classList.contains("open")
-    themesMenu.classList[isClosed ? "add" : "remove"]("open")
+    setOpen(menu.classList.contains("hidden"))
   })
+  document.addEventListener("click", () => setOpen(false))
+  document.addEventListener("keydown", (e) => e.key === "Escape" && setOpen(false))
 
-  document.querySelectorAll(".themes-menu-option").forEach((element) => {
-    element.addEventListener("click", (e) => {
-      localStorage.setItem("theme", e.target.innerText.toLowerCase().trim())
-      updateTheme()
+  menu.querySelectorAll<HTMLButtonElement>("[data-theme]").forEach((option) => {
+    option.addEventListener("click", () => {
+      localStorage.setItem("theme", option.dataset.theme!)
+      apply()
     })
   })
 </script>
